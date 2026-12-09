@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Chốt và commit trước khi có ứng viên (CP2), lấy đúng ngưỡng mẫu trong khoảng cho phép: `min_net_gain` = 4 (b − c ≥ 4, tức ≥ +10 pp trên 40 cặp, đủ rõ so với nhiễu); `max_broken` = 2 (cho phép tối đa 2 bài bị làm hỏng để tăng ròng không che hồi quy); `max_protected_broken` = 0 và `max_critical` = 0 (cố định); `max_token_increase_pct` = 20 (chặn cải thiện nhờ nhồi context); `require_significance` = false, alpha = 0,10 (n = 40 nhỏ nên McNemar dễ không đạt ý nghĩa, vẫn báo p và CI 90 %); `smoke_required` = 3. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
