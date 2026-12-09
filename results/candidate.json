@@ -1,0 +1,11 @@
+{
+  "change_type": "edit_prompt",
+  "content": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\nChunking: raise ValueError for empty items or size <= 0, and keep the final partial batch. Moving average: raise ValueError when window <= 0 or window > len(items). Dedupe: keep first occurrences in encounter order; avoid set() and sorted() so list items work.\n",
+  "edited_by_human": false,
+  "hypothesis": "Prompt v0 có quy tắc biên cho paginate/parse_ts/round_money/normalize_name/merge_config nhưng không có cho chunk, moving average và dedupe, nên agent chỉ sửa ca được báo và bỏ các yêu cầu biên ghi trong issue (từ chối input rỗng/tham số không dương, giữ thứ tự gặp). Ba cụm dev chunk:edge_empty, moving_average:edge_window, dedupe:edge_order đều qua test visible nhưng trượt evaluator.",
+  "predicted_delta_pp": 20,
+  "predicted_token_change_pct": 15,
+  "target_cluster": "chunk:edge_empty",
+  "target_file": "system_prompt.md",
+  "used_example": false
+}

@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Prompt v0 có quy tắc biên cho paginate/parse_ts/round_money/normalize_name/merge_config nhưng không có cho chunk, moving average và dedupe, nên agent chỉ sửa ca được báo và bỏ các yêu cầu biên ghi trong issue (từ chối input rỗng/tham số không dương, giữ thứ tự gặp). Ba cụm dev chunk:edge_empty, moving_average:edge_window, dedupe:edge_order đều qua test visible nhưng trượt evaluator.",
+  "lesson": "Chunking: raise ValueError for empty items or size <= 0, and keep the final partial batch. Moving average: raise ValueError when window <= 0 or window > len(items). Dedupe: keep first occurrences in encounter order; avoid set() and sorted() so list items work.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 20,
+  "predicted_token_change_pct": 15
 }
